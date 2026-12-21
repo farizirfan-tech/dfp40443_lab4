@@ -27,17 +27,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?> 
 <!DOCTYPE html> 
 <html lang="ms"> 
+    <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">  //penambahbaikkan website
 <head> 
     <meta charset="UTF-8"> 
     <title>Maklum Balas</title> 
 </head> 
 <body> 
 <h1>Maklum Balas Kursus</h1> 
+<body class="container py-5" style="max-width: 480px">
 <?php if ($success): ?> 
-    <p>Terima kasih, <?= escape($name) ?>. Penilaian anda: <?= $rating ?>.</p> 
+   <div class="alert alert-success">Terima kasih, <?= escape($name) ?>. Penilaian anda: <?= $rating ?>.</div>
 <?php else: ?> 
     <?php foreach ($errors as $error): ?> 
-    <p style="color: red"><?= escape($error) ?></p> 
+   <div class="alert alert-danger"><?= escape($error) ?></div>
     <?php endforeach; ?> 
     <form method="post"> 
         <input type="hidden" name="token" value="<?= csrfToken() ?>"> 
