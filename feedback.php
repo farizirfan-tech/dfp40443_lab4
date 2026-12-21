@@ -3,7 +3,8 @@ require_once __DIR__ . '/security.php';
  
 $errors = []; 
 $success = false; 
-$name = trim((string) filter_input(INPUT_POST, 'name')); 
+$name = trim((string) filter_input(INPUT_POST, 'name'));
+$email = trim((string) filter_input(INPUT_POST, 'email'));
 $rating = filter_input(INPUT_POST, 'rating', FILTER_VALIDATE_INT, [ 
     'options' => ['min_range' => 1, 'max_range' => 5], 
 ]); 
@@ -19,6 +20,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!is_int($rating)) { 
         $errors[] = 'Beri penilaian dari 1 hingga 5.'; 
     } 
+        if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+        $errors[] = 'Masukkan e-mel yang sah.';
+    }
     if (!isCorrectCaptcha(trim((string) filter_input(INPUT_POST, 'captcha')))) { 
         $errors[] = 'Jawapan CAPTCHA salah.'; 
     } 
@@ -45,6 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <form method="post"> 
         <input type="hidden" name="token" value="<?= csrfToken() ?>"> 
         <p>Nama: <input name="name" value="<?= escape($name) ?>"></p> 
+        <p>E-mel: <input type="email" name="email" value="<?= escape($email) ?>"></p>
         <p>Penilaian (1–5): 
            <input name="rating" value="<?= escape((string) $rating) ?>"></p> 
         <p>Berapakah <?= newCaptcha() ?>? <input name="captcha"></p> 
